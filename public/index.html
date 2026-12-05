@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="YSVOX — кишеньковий тренажер для вокалу з 12 рівнями опору. Дізнайся, як працює SOVT та як використовувати тренажер.">
+  <meta name="color-scheme" content="light only">
+  <meta name="supported-color-schemes" content="light only">
+  <meta name="darkreader-lock">
   <meta name="theme-color" content="#f5f5ee">
   <title>YSVOX — кишеньковий тренажер для вокалу</title>
   <link rel="icon" href="assets/mark.png" type="image/png">
@@ -150,7 +153,6 @@
           </fieldset>
           <div class="level-copy" aria-live="polite" aria-atomic="true">
             <h3 id="level-title">Рівень 1 · найменший опір</h3>
-            <p id="level-description">На цьому рівні повітря проходить найлегше.</p>
           </div>
           <p class="qualifier">Відчуття опору залежить від сили видиху. Обирай рівень, на якому зручно співати.</p>
         </div>
@@ -306,9 +308,9 @@
           <label class="purchase-field">Населений пункт <input name="city" autocomplete="shipping address-level2" required maxlength="100"></label>
           <label class="purchase-field"><span id="delivery-label">Відділення або поштомат</span>
             <input name="delivery" aria-describedby="delivery-hint" required maxlength="160">
-            <span class="purchase-hint" id="delivery-hint" hidden></span>
           </label>
         </div>
+        <p class="purchase-hint" id="delivery-hint" hidden></p>
       </fieldset>
       <label class="purchase-gift"><input name="gift" type="checkbox" value="yes"> Замовляю на подарунок</label>
       <fieldset id="gift-fields" class="purchase-fields" hidden disabled aria-label="Дані отримувача">

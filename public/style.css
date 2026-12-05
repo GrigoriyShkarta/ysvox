@@ -11,7 +11,7 @@
   font-weight: 700;
 }
 :root {
-  color-scheme: light;
+  color-scheme: only light;
   --paper: #f5f5ee;
   --white: #fdfdf7;
   --ink: #1a1b16;
@@ -24,8 +24,8 @@
   font-family: 'Noto Sans', Arial, sans-serif;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; color: var(--ink); background: var(--paper); }
+html { scroll-behavior: smooth; background-color: var(--paper); color: var(--ink); }
+body { margin: 0; min-height: 100%; color: var(--ink); background-color: var(--paper); }
 a { color: inherit; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--olive); outline-offset: 4px; }
 img { display: block; max-width: 100%; }
@@ -130,10 +130,9 @@ legend { padding: 0; font-weight: 700; }
 .level-options label:hover { border-color: #849750; }
 .level-options input:checked + label { border-color: #bed347; background: var(--lime); }
 .level-options input:focus-visible + label { outline: 2px solid var(--olive); outline-offset: 3px; }
-.level-copy { min-height: 109px; margin-top: 28px; }
+.level-copy { margin-top: 28px; }
 .level-copy h3 { font-size: clamp(1.35rem, 2.35vw, 2.12rem); line-height: 1.13; letter-spacing: -.057em; }
-.level-copy p { margin-top: 10px; line-height: 1.6; color: var(--muted); }
-.qualifier { max-width: 410px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; line-height: 1.55; }
+.qualifier { max-width: 410px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; line-height: 1.55; }
 .demo-visual {
   position: relative;
   display: grid;
@@ -249,7 +248,7 @@ body:has(.purchase-dialog[open], .site-drawer[open]) { overflow: hidden; }
 .purchase-form p, .purchase-success p { color: var(--muted); line-height: 1.5; }
 .purchase-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .purchase-fields[hidden] { display: none; }
-.purchase-field { display: grid; align-content: start; gap: 5px; font-size: .875rem; font-weight: 700; }
+.purchase-field { display: grid; align-content: end; gap: 5px; font-size: .875rem; font-weight: 700; }
 .purchase-field input, .purchase-field select { width: 100%; min-height: 44px; padding: 8px 11px; border: 1px solid #c9ccbf; border-radius: 7px; color: var(--ink); background: #fff; font: 400 1rem/1.45 'Noto Sans', Arial, sans-serif; }
 .purchase-field select { padding-right: 32px; appearance: none; background: #fff linear-gradient(45deg, transparent 50%, var(--olive) 50%) calc(100% - 17px) center / 6px 6px no-repeat; }
 .purchase-delivery { padding-top: 6px; }
@@ -347,8 +346,8 @@ body:has(.purchase-dialog[open], .site-drawer[open]) { overflow: hidden; }
   .demo-controls { padding: 19px 16px; }
   .level-options { gap: 7px; }
   .level-options label { min-height: 45px; height: auto; }
-  .level-copy { margin-top: 21px; min-height: 85px; }
-  .qualifier { margin-top: 8px; }
+  .level-copy { margin-top: 21px; }
+  .qualifier { margin-top: 14px; }
   .use { grid-template-columns: 1fr; }
   .author-quote { margin-top: 18px; padding-inline-start: 13px; }
   .use-photo { order: 1; }

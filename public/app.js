@@ -2,7 +2,6 @@ const levelPicker = document.querySelector('.level-picker');
 const levelInputs = [...levelPicker.querySelectorAll('input')];
 const levelCount = levelInputs.length;
 const levelTitle = document.getElementById('level-title');
-const levelDescription = document.getElementById('level-description');
 const trainerLevel = document.getElementById('trainer-level');
 const trainerPreview = document.getElementById('trainer-preview');
 const poster = document.getElementById('trainer-poster');
@@ -67,18 +66,14 @@ function turnToLevel(level, animate) {
 
 function renderLevel(level, animate = true) {
   let title = `Рівень ${level} із ${levelCount}`;
-  let description = `На видиху опір більший, ніж на рівні ${level - 1}, і менший, ніж на рівні ${level + 1}.`;
 
   if (level === 1) {
     title = 'Рівень 1 · найменший опір';
-    description = 'На цьому рівні повітря проходить найлегше.';
   } else if (level === levelCount) {
     title = `Рівень ${levelCount} · найбільший опір`;
-    description = 'На цьому рівні повітря проходить із найбільшим опором.';
   }
 
   levelTitle.textContent = title;
-  levelDescription.textContent = description;
   trainerLevel.textContent = `${String(level).padStart(2, '0')} / ${levelCount}`;
   if (drag) return;
   turnToLevel(level, animate);
