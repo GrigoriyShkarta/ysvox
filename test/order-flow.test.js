@@ -11,7 +11,7 @@ const env = {
 const submitted = {
   id: randomUUID(), fullName: 'Тест YSVOX', phone: '+380 (00) 000-00-00',
   telegram: '@ysvox_test', instagram: 'ysvox.test', carrier: 'ukr', city: 'Київ',
-  delivery: '01001', gift: 'yes', recipientName: 'Тест Отримувач',
+  delivery: '01001', gift: 'yes', exercises: 'yes', recipientName: 'Тест Отримувач',
   recipientPhone: '+380000000000',
 };
 
@@ -37,7 +37,7 @@ test('sends a signed order with all fields, follows only the Google receipt and 
     assert.equal(new Date(row[1]).getTime(), issuedAt);
     assert.deepEqual(row.slice(2), [
       'Тест YSVOX', '+380000000000', '@ysvox_test', '@ysvox.test', 'Укрпошта', 'Київ', '01001',
-      'Тест Отримувач', '+380000000000',
+      'Тест Отримувач', '+380000000000', 'Так',
     ]);
     rows.set(row[0], row);
     return new Response(null, {
@@ -57,6 +57,7 @@ test('rejects invalid delivery and incomplete gift data before sending anything 
   const handler = createOrderHandler(env, () => assert.fail('Unexpected Google call'));
   assert.equal((await handler(orderRequest({ ...submitted, delivery: '1001' }))).status, 400);
   assert.equal((await handler(orderRequest({ ...submitted, recipientPhone: '' }))).status, 400);
+  assert.equal((await handler(orderRequest({ ...submitted, exercises: 'no' }))).status, 400);
 });
 
 test('rejects oversized bodies and cross-site submissions before sending anything to Google', async () => {
